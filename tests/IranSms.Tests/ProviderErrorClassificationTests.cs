@@ -1,8 +1,10 @@
 ﻿using FluentAssertions;
+using IranSms.Providers.FarazSms;
 using IranSms.Providers.Ghasedak;
 using IranSms.Providers.Kavenegar;
 using IranSms.Providers.Melipayamak;
 using IranSms.Providers.SmsIr;
+using IranSms.Tests.FarazSms;
 using IranSms.Tests.Ghasedak;
 using IranSms.Tests.Kavenegar;
 using IranSms.Tests.Melipayamak;
@@ -29,6 +31,9 @@ public class ProviderErrorClassificationTests
 
     private static MelipayamakClient Melipayamak(FakeMelipayamakTransport transport)
         => new MelipayamakClient(transport, "user", "pass");
+
+    private static FarazSmsClient FarazSms(FakeFarazSmsTransport transport)
+        => new FarazSmsClient(transport, "test-api-key");
 
     private static async Task<IranSmsException> CaptureAsync(Func<Task> act)
         => (await FluentActions.Awaiting(act).Should().ThrowAsync<IranSmsException>()).Which;
@@ -221,5 +226,45 @@ public class ProviderErrorClassificationTests
         var error = await CaptureAsync(() => Melipayamak(transport).SendAsync("09120000000", "hi", "100001", TestContext.Current.CancellationToken));
 
         error.Kind.Should().Be(SmsErrorKind.MalformedResponse);
+    }
+
+    [Fact]
+    public async Task FarazSms_ApiError_IsClassifiedAndNamed()
+    {
+        var transport = new FakeFarazSmsTransport
+        {
+            ResponseBody = "{\"status\":\"error\",\"message\":\"bad request\",\"data\":null}",
+        };
+
+        var error = await CaptureAsync(() => FarazSms(transport).SendAsync("09120000000", "hi", "90008361", TestContext.Current.CancellationToken));
+
+        error.ProviderName.Should().Be("FarazSms");
+        error.Kind.Should().Be(SmsErrorKind.ProviderRejected);
+        error.Operation.Should().Be("ws/v1/sms/simple");
+    }
+
+    [Fact]
+    public async Task FarazSms_UnparseableEnvelope_IsMalformedResponse()
+    {
+        var transport = new FakeFarazSmsTransport { ResponseBody = "not-json" };
+
+        var error = await CaptureAsync(() => FarazSms(transport).SendAsync("09120000000", "hi", "90008361", TestContext.Current.CancellationToken));
+
+        error.Kind.Should().Be(SmsErrorKind.MalformedResponse);
+        error.Operation.Should().Be("ws/v1/sms/simple");
+    }
+
+    [Fact]
+    public async Task FarazSms_MissingMessageId_IsMalformedResponse()
+    {
+        var transport = new FakeFarazSmsTransport
+        {
+            ResponseBody = "{\"status\":\"success\",\"data\":{}}",
+        };
+
+        var error = await CaptureAsync(() => FarazSms(transport).SendAsync("09120000000", "hi", "90008361", TestContext.Current.CancellationToken));
+
+        error.Kind.Should().Be(SmsErrorKind.MalformedResponse);
+        error.Operation.Should().Be("ws/v1/sms/simple");
     }
 }

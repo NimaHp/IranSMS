@@ -1,5 +1,6 @@
 ﻿using IranSms;
 using IranSms.DependencyInjection;
+using IranSms.Providers.FarazSms;
 using IranSms.Providers.Ghasedak;
 using IranSms.Providers.Kavenegar;
 using IranSms.Providers.Melipayamak;
@@ -16,6 +17,7 @@ using Microsoft.Extensions.DependencyInjection;
 string? kavenegarKey = Environment.GetEnvironmentVariable("KAVENEGAR_API_KEY");
 string? ghasedakKey = Environment.GetEnvironmentVariable("GHASEDAK_API_KEY");
 string? smsIrKey = Environment.GetEnvironmentVariable("SMSIR_API_KEY");
+string? farazSmsKey = Environment.GetEnvironmentVariable("FARAZSMS_API_KEY");
 string? melipayamakUser = Environment.GetEnvironmentVariable("MELIPAYAMAK_USERNAME");
 string? melipayamakPass = Environment.GetEnvironmentVariable("MELIPAYAMAK_PASSWORD");
 
@@ -29,6 +31,8 @@ if (!string.IsNullOrWhiteSpace(melipayamakUser) && !string.IsNullOrWhiteSpace(me
     services.AddIranSms(new MelipayamakClient(melipayamakUser, melipayamakPass));
 if (!string.IsNullOrWhiteSpace(ghasedakKey))
     services.AddIranSms(new GhasedakClient(ghasedakKey));
+if (!string.IsNullOrWhiteSpace(farazSmsKey))
+    services.AddIranSms(new FarazSmsClient(farazSmsKey));
 
 var provider = services.BuildServiceProvider();
 

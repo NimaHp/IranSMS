@@ -57,7 +57,7 @@ jobs:
       # FileNotFoundException instead of comparing APIs).
       - name: Pack (package validation)
         run: |
-          for p in Core DependencyInjection Providers.Kavenegar Providers.Ghasedak Providers.SmsIr Providers.Melipayamak Providers.Mock; do
+          for p in Core DependencyInjection Providers.Kavenegar Providers.Ghasedak Providers.SmsIr Providers.Melipayamak Providers.FarazSms Providers.Mock; do
             dotnet pack "src/IranSms.$p/IranSms.$p.csproj" -c Release -o artifacts -p:IranSmsValidatePackage=true
           done
 

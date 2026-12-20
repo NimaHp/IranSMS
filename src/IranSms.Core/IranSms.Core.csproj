@@ -1,12 +1,12 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <RootNamespace>IranSms</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>IranSms.Core</PackageId>
     <IsPackable>true</IsPackable>
-    <Description>Provider-agnostic core abstraction for Iranian SMS services (Kavenegar, SMS.ir, Melipayamak, Ghasedak, ...).</Description>
-    <PackageTags>sms;iran;kavenegar;melipayamak;ghasedak;smsir</PackageTags>
+    <Description>Provider-agnostic core abstraction for Iranian SMS services (Kavenegar, SMS.ir, Melipayamak, Ghasedak, FarazSMS, ...).</Description>
+    <PackageTags>sms;iran;kavenegar;melipayamak;ghasedak;smsir;farazsms</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- Records the deliberate breaking changes (OtpRequest split into OtpTemplateRequest /
          OtpCodeRequest) so the package-validation gate still catches accidental breaks. -->

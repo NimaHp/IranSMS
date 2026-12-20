@@ -46,38 +46,44 @@
       "iransms.dependencyinjection": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )",
+          "IranSms.Core": "[0.2.0-beta.2, )",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.11, )"
+        }
+      },
+      "iransms.providers.farazsms": {
+        "type": "Project",
+        "dependencies": {
+          "IranSms.Core": "[0.2.0-beta.2, )"
         }
       },
       "iransms.providers.ghasedak": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )"
+          "IranSms.Core": "[0.2.0-beta.2, )"
         }
       },
       "iransms.providers.kavenegar": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )"
+          "IranSms.Core": "[0.2.0-beta.2, )"
         }
       },
       "iransms.providers.melipayamak": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )"
+          "IranSms.Core": "[0.2.0-beta.2, )"
         }
       },
       "iransms.providers.mock": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )"
+          "IranSms.Core": "[0.2.0-beta.2, )"
         }
       },
       "iransms.providers.smsir": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )"
+          "IranSms.Core": "[0.2.0-beta.2, )"
         }
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {

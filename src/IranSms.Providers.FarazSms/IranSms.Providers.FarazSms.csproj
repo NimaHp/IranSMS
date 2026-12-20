@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>IranSms.Providers.FarazSms</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>IranSms.Providers.FarazSms</PackageId>
+    <IsPackable>true</IsPackable>
+    <Description>FarazSMS provider for IranSms — send, bulk, OTP (pattern), delivery status, balance and sender lines via REST API.</Description>
+    <PackageTags>SMS;FarazSms;IranSms;OTP;provider</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- First release of this package: there is no published baseline on NuGet.org yet. -->
+    <EnablePackageValidation>false</EnablePackageValidation>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IranSms.Core\IranSms.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Text.Json" />
+    <InternalsVisibleTo Include="IranSms.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

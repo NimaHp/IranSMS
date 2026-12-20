@@ -5,13 +5,14 @@ namespace IranSms
     /// Template-based OTP request: the provider holds a pre-approved text pattern and the
     /// library fills its placeholders. Used by Kavenegar (<c>verify/lookup</c> with
     /// <c>template</c> + <c>token</c>), Ghasedak (<c>SendOtpWithParams</c> with
-    /// <c>templateName</c> + <c>param1..param10</c>) and SMS.ir (<c>send/verify</c> with
-    /// <c>templateId</c> + <c>parameters</c>).
+    /// <c>templateName</c> + <c>param1..param10</c>), SMS.ir (<c>send/verify</c> with
+    /// <c>templateId</c> + <c>parameters</c>) and FarazSMS (<c>sms/pattern</c> with
+    /// <c>code</c> + <c>attributes</c>).
     /// </summary>
     /// <remarks>
     /// Parameter names are provider-specific and are not normalized by the core:
     /// Kavenegar expects <c>token</c>/<c>token2</c>/<c>token3</c>/<c>token10</c>/<c>token20</c>,
-    /// Ghasedak expects <c>param1</c>..<c>param10</c>, and SMS.ir accepts arbitrary names
+    /// Ghasedak expects <c>param1</c>..<c>param10</c>, and SMS.ir / FarazSMS accept arbitrary names
     /// defined by the registered template.
     /// </remarks>
     public sealed class OtpTemplateRequest : OtpRequest
@@ -20,8 +21,8 @@ namespace IranSms
         /// Initializes a new instance of the <see cref="OtpTemplateRequest"/> class.
         /// </summary>
         /// <param name="templateId">
-        /// Provider template identifier: template name (Kavenegar, Ghasedak) or the numeric
-        /// template id (SMS.ir).
+        /// Provider template identifier: template name (Kavenegar, Ghasedak), the numeric
+        /// template id (SMS.ir) or the pattern code (FarazSMS).
         /// </param>
         /// <exception cref="ArgumentException"><paramref name="templateId"/> is null or whitespace.</exception>
         public OtpTemplateRequest(string templateId)
@@ -32,7 +33,7 @@ namespace IranSms
             TemplateId = templateId;
         }
 
-        /// <summary>Provider template identifier (template name for Kavenegar/Ghasedak, numeric id for SMS.ir).</summary>
+        /// <summary>Provider template identifier (template name for Kavenegar/Ghasedak, numeric id for SMS.ir, pattern code for FarazSMS).</summary>
         public string TemplateId { get; }
 
         /// <summary>Template parameters; null when the template has no placeholders.</summary>

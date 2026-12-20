@@ -1,6 +1,7 @@
 ﻿using System.Net;
 using System.Text;
 using FluentAssertions;
+using IranSms.Providers.FarazSms;
 using IranSms.Providers.Ghasedak;
 using IranSms.Providers.Kavenegar;
 using IranSms.Providers.Melipayamak;
@@ -52,6 +53,21 @@ public class ProviderTransportTests
 
         handler.LastRequest!.Headers.GetValues("X-API-KEY").Should().ContainSingle("api-key");
         handler.LastRequest.RequestUri!.AbsoluteUri.Should().EndWith("/v1/send/bulk");
+        exception.Message.Should().NotContain("secret-provider-response");
+    }
+
+    [Fact]
+    public async Task FarazSmsTransport_UsesApiKeyAndDoesNotExposeErrorBody()
+    {
+        var handler = new RecordingHandler("secret-provider-response");
+        using var httpClient = new HttpClient(handler);
+        using var client = new FarazSmsClient("api-key", httpClient);
+
+        var act = async () => await client.SendAsync("09120000000", "hello", "90008361", TestContext.Current.CancellationToken);
+        var exception = (await act.Should().ThrowAsync<IranSmsException>()).Which;
+
+        handler.LastRequest!.Headers.GetValues("Api-Key").Should().ContainSingle("api-key");
+        handler.LastRequest.RequestUri!.AbsoluteUri.Should().EndWith("/ws/v1/sms/simple");
         exception.Message.Should().NotContain("secret-provider-response");
     }
 

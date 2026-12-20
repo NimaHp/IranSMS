@@ -27,6 +27,7 @@ A lightweight, dependency-free, and provider-agnostic library for sending SMS vi
 | IranSms.Providers.Ghasedak | GhasedakClient | Single · Bulk · OTP · Delivery status · Balance | System.Text.Json | Bulk up to 100; max 1000 chars |
 | IranSms.Providers.SmsIr | SmsIrClient | Single · Bulk · OTP · Delivery status · Balance · Lines | System.Text.Json | Bulk up to 100; numeric senderLine required |
 | IranSms.Providers.Melipayamak | MelipayamakClient | Single · Bulk · OTP · Delivery status · Balance · Lines | System.Text.Json | senderLine required |
+| IranSms.Providers.FarazSms | FarazSmsClient | Single · Bulk · OTP · Delivery status · Balance · Lines | System.Text.Json | senderLine required; OTP is pattern-based |
 | IranSms.Providers.Mock | MockSmsClient | Single · Bulk · OTP · Delivery status · Balance · Lines | — | In-memory with deterministic mock-{n} IDs |
 | IranSms.DependencyInjection | AddIranSms | Capability-aware registration | DI.Abstractions | Depends strictly on Core |
 
@@ -88,7 +89,7 @@ if (client is ISmsOtpSender otp) { ... }
 
 ```bash
 dotnet add package IranSms.Core
-dotnet add package IranSms.Providers.Kavenegar   # or Ghasedak / SmsIr / Melipayamak
+dotnet add package IranSms.Providers.Kavenegar   # or Ghasedak / SmsIr / Melipayamak / FarazSms
 dotnet add package IranSms.Providers.Mock        # for local testing
 dotnet add package IranSms.DependencyInjection   # optional — only if using DI
 ```
@@ -176,7 +177,7 @@ catch (HttpRequestException)
 |---|---|---|
 | samples/Basic | Console app without DI demonstrating all capabilities via Mock | dotnet run --project samples/Basic |
 | samples/AspNetCore | Minimal API integration using AddIranSms | dotnet run --project samples/AspNetCore |
-| samples/MultiProvider | Registers 5 providers with capability-aware routing | dotnet run --project samples/MultiProvider |
+| samples/MultiProvider | Registers 6 providers with capability-aware routing | dotnet run --project samples/MultiProvider |
 
 Set API keys via environment variables:
 
@@ -185,6 +186,7 @@ export KAVENEGAR_API_KEY=...
 export GHASEDAK_API_KEY=...
 export SMSIR_API_KEY=...
 export MELIPAYAMAK_USERNAME=... MELIPAYAMAK_PASSWORD=...
+export FARAZSMS_API_KEY=...
 ```
 
 ## Project Packages
@@ -196,6 +198,7 @@ export MELIPAYAMAK_USERNAME=... MELIPAYAMAK_PASSWORD=...
 | IranSms.Providers.Ghasedak | ✅ | Ghasedak SMS provider implementation |
 | IranSms.Providers.SmsIr | ✅ | SMS.ir provider implementation |
 | IranSms.Providers.Melipayamak | ✅ | Melipayamak SMS provider implementation |
+| IranSms.Providers.FarazSms | ✅ | FarazSMS provider implementation |
 | IranSms.Providers.Mock | ✅ | In-memory implementation for testing |
 | IranSms.DependencyInjection | ✅ | Capability-aware DI registration |
 
@@ -217,7 +220,7 @@ dotnet run --project tests/IranSms.Tests -c Release --no-build --framework net10
 dotnet run --project tests/IranSms.Tests -c Release --no-build --framework net8.0
 ```
 
-222 test cases (`xunit v3` + `FluentAssertions`) — all passing on both .NET 10 and .NET 8.
+452 test cases (`xunit v3` + `FluentAssertions`) — all passing on both .NET 10 and .NET 8.
 
 ## CI/CD Pipeline
 

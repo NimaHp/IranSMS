@@ -1,9 +1,11 @@
 ﻿using FluentAssertions;
+using IranSms.Providers.FarazSms;
 using IranSms.Providers.Ghasedak;
 using IranSms.Providers.Kavenegar;
 using IranSms.Providers.Melipayamak;
 using IranSms.Providers.Mock;
 using IranSms.Providers.SmsIr;
+using IranSms.Tests.FarazSms;
 using IranSms.Tests.Ghasedak;
 using IranSms.Tests.Kavenegar;
 using IranSms.Tests.Melipayamak;
@@ -17,7 +19,7 @@ namespace IranSms.Tests;
 /// provider's official web-service documentation: Kavenegar accepts a numeric
 /// <c>localid</c> and can look status up by it, Ghasedak accepts an opaque
 /// <c>clientReferenceId</c> but cannot look status up by it, and SMS.ir /
-/// Melipayamak have no such field at all.
+/// Melipayamak / FarazSMS have no such field at all.
 /// </summary>
 public class ClientReferenceCapabilityTests
 {
@@ -54,10 +56,11 @@ public class ClientReferenceCapabilityTests
     }
 
     [Fact]
-    public void SmsIr_AndMelipayamak_DoNotAdvertiseClientReference()
+    public void SmsIr_Melipayamak_AndFarazSms_DoNotAdvertiseClientReference()
     {
         var smsIr = SmsIr(new FakeSmsIrTransport());
         var melipayamak = Melipayamak(new FakeMelipayamakTransport());
+        var farazSms = new FarazSmsClient(new FakeFarazSmsTransport(), "test-api-key");
 
         smsIr.Supports(SmsCapabilities.ClientReference).Should().BeFalse();
         smsIr.Supports(SmsCapabilities.ClientReferenceLookup).Should().BeFalse();
@@ -66,6 +69,10 @@ public class ClientReferenceCapabilityTests
         melipayamak.Supports(SmsCapabilities.ClientReference).Should().BeFalse();
         melipayamak.Supports(SmsCapabilities.ClientReferenceLookup).Should().BeFalse();
         melipayamak.Should().NotBeAssignableTo<ISmsClientReferenceSender>();
+
+        farazSms.Supports(SmsCapabilities.ClientReference).Should().BeFalse();
+        farazSms.Supports(SmsCapabilities.ClientReferenceLookup).Should().BeFalse();
+        farazSms.Should().NotBeAssignableTo<ISmsClientReferenceSender>();
     }
 
     [Fact]

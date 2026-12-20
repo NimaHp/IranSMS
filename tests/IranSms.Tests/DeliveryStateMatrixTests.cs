@@ -1,8 +1,10 @@
 ﻿using FluentAssertions;
+using IranSms.Providers.FarazSms;
 using IranSms.Providers.Ghasedak;
 using IranSms.Providers.Kavenegar;
 using IranSms.Providers.Melipayamak;
 using IranSms.Providers.SmsIr;
+using IranSms.Tests.FarazSms;
 using IranSms.Tests.Ghasedak;
 using IranSms.Tests.Kavenegar;
 using IranSms.Tests.Melipayamak;
@@ -14,8 +16,9 @@ namespace IranSms.Tests;
 /// <summary>
 /// The normalized delivery-state matrix per provider, verified against each provider's
 /// official status table. Kavenegar exposes the complete official set of ten codes,
-/// Ghasedak the complete 0-8 range, SMS.ir only the documented 1-7, and Melipayamak the
-/// documented <c>GetDeliveries</c> return values.
+/// Ghasedak the complete 0-8 range, SMS.ir only the documented 1-7, Melipayamak the
+/// documented <c>GetDeliveries</c> return values, and FarazSMS the documented
+/// send-request / item status strings.
 /// </summary>
 public class DeliveryStateMatrixTests
 {
@@ -50,6 +53,14 @@ public class DeliveryStateMatrixTests
 
     private static MelipayamakClient Melipayamak(string status)
         => new MelipayamakClient(new FakeMelipayamakTransport { ResponseBody = status }, "user", "pass");
+
+    private static FarazSmsClient FarazSms(string status)
+        => new FarazSmsClient(
+            new FakeFarazSmsTransport
+            {
+                ItemsResponse = "{\"status\":\"success\",\"data\":[{\"status\":\"" + status + "\"}]}",
+            },
+            "test-api-key");
 
     [Theory]
     [InlineData("1", MessageDeliveryState.Queued)]
@@ -150,6 +161,32 @@ public class DeliveryStateMatrixTests
             TestContext.Current.CancellationToken);
 
         result.State.Should().Be(MessageDeliveryState.Unknown);
+        result.RawStatus.Should().Be(status);
+    }
+
+    [Theory]
+    [InlineData("init", MessageDeliveryState.Queued)]
+    [InlineData("pending-approval", MessageDeliveryState.Queued)]
+    [InlineData("in-queue", MessageDeliveryState.Queued)]
+    [InlineData("not-started", MessageDeliveryState.Queued)]
+    [InlineData("sent", MessageDeliveryState.SentToOperator)]
+    [InlineData("delivered", MessageDeliveryState.Delivered)]
+    [InlineData("delivery-failure", MessageDeliveryState.Undelivered)]
+    [InlineData("send-failure", MessageDeliveryState.Failed)]
+    [InlineData("system-error", MessageDeliveryState.Failed)]
+    [InlineData("rejected", MessageDeliveryState.Failed)]
+    [InlineData("insufficient-balance", MessageDeliveryState.Failed)]
+    [InlineData("cancelled", MessageDeliveryState.Cancelled)]
+    [InlineData("blacklist", MessageDeliveryState.Blocked)]
+    [InlineData("delivery-undetermined", MessageDeliveryState.Unknown)]
+    [InlineData("unknown-code", MessageDeliveryState.Unknown)]
+    public async Task FarazSms_CoversTheDocumentedStatusStrings(string status, MessageDeliveryState expected)
+    {
+        var result = await FarazSms(status).GetMessageStatusAsync(
+            MessageIdentifier.ForProviderMessageId("1"),
+            TestContext.Current.CancellationToken);
+
+        result.State.Should().Be(expected);
         result.RawStatus.Should().Be(status);
     }
 }

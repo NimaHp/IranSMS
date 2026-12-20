@@ -73,7 +73,7 @@ namespace IranSms
 
         /// <summary>
         /// OTP sends accept <see cref="OtpTemplateRequest"/> — a provider-registered pattern
-        /// filled with parameters (Kavenegar, Ghasedak, SMS.ir). Check this flag before
+        /// filled with parameters (Kavenegar, Ghasedak, SMS.ir, FarazSMS). Check this flag before
         /// building a template request.
         /// </summary>
         OtpTemplateSend = 1 << 16,

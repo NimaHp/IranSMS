@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -10,6 +10,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\IranSms.Core\IranSms.Core.csproj" />
     <ProjectReference Include="..\..\src\IranSms.DependencyInjection\IranSms.DependencyInjection.csproj" />
+    <ProjectReference Include="..\..\src\IranSms.Providers.FarazSms\IranSms.Providers.FarazSms.csproj" />
     <ProjectReference Include="..\..\src\IranSms.Providers.Ghasedak\IranSms.Providers.Ghasedak.csproj" />
     <ProjectReference Include="..\..\src\IranSms.Providers.Kavenegar\IranSms.Providers.Kavenegar.csproj" />
     <ProjectReference Include="..\..\src\IranSms.Providers.Melipayamak\IranSms.Providers.Melipayamak.csproj" />
