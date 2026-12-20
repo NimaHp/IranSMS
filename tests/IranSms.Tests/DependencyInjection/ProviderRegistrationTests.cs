@@ -1,5 +1,6 @@
 ﻿using FluentAssertions;
 using IranSms.DependencyInjection;
+using IranSms.Providers.FarazSms;
 using IranSms.Providers.Kavenegar;
 using IranSms.Providers.Mock;
 using Microsoft.Extensions.DependencyInjection;
@@ -51,6 +52,21 @@ namespace IranSms.Tests.DependencyInjection
             provider.GetRequiredService<ISmsOtpSender>().Should().BeSameAs(kavenegar);
             provider.GetRequiredService<ISmsDeliveryReporter>().Should().BeSameAs(kavenegar);
             provider.GetRequiredService<ISmsAccountInfo>().Should().BeSameAs(kavenegar);
+        }
+
+        [Fact]
+        public void AddIranSms_FarazSmsClient_ExposesCapabilities()
+        {
+            var farazSms = new FarazSmsClient("api-key");
+            var provider = new ServiceCollection()
+                .AddIranSms(farazSms)
+                .BuildServiceProvider();
+
+            provider.GetRequiredService<ISmsClient>().Should().BeSameAs(farazSms);
+            provider.GetRequiredService<ISmsBulkSender>().Should().BeSameAs(farazSms);
+            provider.GetRequiredService<ISmsOtpSender>().Should().BeSameAs(farazSms);
+            provider.GetRequiredService<ISmsDeliveryReporter>().Should().BeSameAs(farazSms);
+            provider.GetRequiredService<ISmsAccountInfo>().Should().BeSameAs(farazSms);
         }
 
         [Fact]

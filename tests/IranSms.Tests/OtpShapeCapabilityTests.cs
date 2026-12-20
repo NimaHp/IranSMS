@@ -1,9 +1,11 @@
 ﻿using FluentAssertions;
+using IranSms.Providers.FarazSms;
 using IranSms.Providers.Ghasedak;
 using IranSms.Providers.Kavenegar;
 using IranSms.Providers.Melipayamak;
 using IranSms.Providers.Mock;
 using IranSms.Providers.SmsIr;
+using IranSms.Tests.FarazSms;
 using IranSms.Tests.Ghasedak;
 using IranSms.Tests.Kavenegar;
 using IranSms.Tests.Melipayamak;
@@ -26,12 +28,15 @@ public class OtpShapeCapabilityTests
 
     private static MelipayamakClient Melipayamak() => new MelipayamakClient(new FakeMelipayamakTransport(), "user", "pass");
 
+    private static FarazSmsClient FarazSms() => new FarazSmsClient(new FakeFarazSmsTransport(), "test-api-key");
+
     private static MockSmsClient Mock() => new MockSmsClient();
 
     [Theory]
     [InlineData("Kavenegar", true, false)]
     [InlineData("Ghasedak", true, false)]
     [InlineData("SmsIr", true, false)]
+    [InlineData("FarazSms", true, false)]
     [InlineData("Melipayamak", false, true)]
     [InlineData("Mock", true, true)]
     public void OtpShapeFlags_MatchTheDocumentedMatrix(string provider, bool template, bool code)
@@ -41,6 +46,7 @@ public class OtpShapeCapabilityTests
             "Kavenegar" => Kavenegar(),
             "Ghasedak" => Ghasedak(),
             "SmsIr" => SmsIr(),
+            "FarazSms" => FarazSms(),
             "Melipayamak" => Melipayamak(),
             _ => Mock(),
         };
@@ -53,7 +59,7 @@ public class OtpShapeCapabilityTests
     [Fact]
     public void EveryOtpCapableClient_ImplementsTheSenderInterface()
     {
-        foreach (ISmsClient client in new ISmsClient[] { Kavenegar(), Ghasedak(), SmsIr(), Melipayamak(), Mock() })
+        foreach (ISmsClient client in new ISmsClient[] { Kavenegar(), Ghasedak(), SmsIr(), FarazSms(), Melipayamak(), Mock() })
             client.Should().BeAssignableTo<ISmsOtpSender>();
     }
 
@@ -65,6 +71,7 @@ public class OtpShapeCapabilityTests
         FluentActions.Invoking(() => Kavenegar().SendOtpAsync("09120000000", request)).Should().ThrowAsync<ArgumentException>();
         FluentActions.Invoking(() => Ghasedak().SendOtpAsync("09120000000", request)).Should().ThrowAsync<ArgumentException>();
         FluentActions.Invoking(() => SmsIr().SendOtpAsync("09120000000", request)).Should().ThrowAsync<ArgumentException>();
+        FluentActions.Invoking(() => FarazSms().SendOtpAsync("09120000000", request)).Should().ThrowAsync<ArgumentException>();
     }
 
     [Fact]

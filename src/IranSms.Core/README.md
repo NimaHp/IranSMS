@@ -37,7 +37,7 @@ Check capabilities with `client.Supports(flag)` or `(client.Capabilities & flag)
 
 | Request | When to use | Providers | Capability flag |
 | --- | --- | --- | --- |
-| `OtpTemplateRequest` | the provider holds a pre-approved pattern and the library fills its placeholders | Kavenegar (`token`, `token2`, `token3`, `token10`, `token20`), Ghasedak (`param1`..`param10`), SMS.ir (arbitrary names, numeric template id) | `OtpTemplateSend` |
+| `OtpTemplateRequest` | the provider holds a pre-approved pattern and the library fills its placeholders | Kavenegar (`token`, `token2`, `token3`, `token10`, `token20`), Ghasedak (`param1`..`param10`), SMS.ir (arbitrary names, numeric template id), FarazSMS (arbitrary names, pattern code) | `OtpTemplateSend` |
 | `OtpCodeRequest` | the provider owns the text and injects the code | Melipayamak (`SendOtp`) | `OtpCodeSend` |
 
 ```csharp
@@ -92,11 +92,11 @@ catch (IranSmsException ex)
 | 5xx | `ProviderUnavailable` (transient) |
 | other 4xx | `ProviderRejected` |
 
-`Operation` holds the provider method/endpoint that failed (`sms/send`, `SendSingleSMS`, `send/bulk`, `account/info`, …) and never contains recipients, message text or credentials. Envelopes that cannot be parsed, or successful responses missing a message id, are reported as `MalformedResponse`.
+`Operation` holds the provider method/endpoint that failed (`sms/send`, `SendSingleSMS`, `send/bulk`, `ws/v1/sms/simple`, `account/info`, …) and never contains recipients, message text or credentials. Envelopes that cannot be parsed, or successful responses missing a message id, are reported as `MalformedResponse`.
 
 ## Input validation
 
-`SmsValidation` normalizes inputs identically for every provider: trims, transliterates Persian (`۰-۹`) and Arabic-Indic (`٠-٩`) digits to ASCII, and strips spacing/formatting characters. Country prefixes are preserved exactly as written (`+98…`, `0098…`, `09…`). All five clients (Kavenegar, Ghasedak, SMS.ir, Melipayamak, Mock) run it before every send, so `SendAsync("۰۹۱۲ ۰۰۰۰۰۰۰", …)` and `SendAsync("09120000000", …)` reach the provider as the same string. Blank messages and whitespace-only sender lines are rejected before any network call.
+`SmsValidation` normalizes inputs identically for every provider: trims, transliterates Persian (`۰-۹`) and Arabic-Indic (`٠-٩`) digits to ASCII, and strips spacing/formatting characters. Country prefixes are preserved exactly as written (`+98…`, `0098…`, `09…`). All six clients (Kavenegar, Ghasedak, SMS.ir, Melipayamak, FarazSMS, Mock) run it before every send, so `SendAsync("۰۹۱۲ ۰۰۰۰۰۰۰", …)` and `SendAsync("09120000000", …)` reach the provider as the same string. Blank messages and whitespace-only sender lines are rejected before any network call.
 
 ## Batch results
 
@@ -108,17 +108,17 @@ Providers map their own status codes onto `MessageDeliveryState`. `MessageDelive
 
 Not every provider can report every state. Verified against each provider's official status table:
 
-| State | Kavenegar (`sms/status`, `sms/statuslocalmessageid`) | Ghasedak (`CheckSmsStatus`) | SMS.ir (`deliveryState`) | Melipayamak (`GetDeliveries`) | Mock |
-| --- | --- | --- | --- | --- | --- |
-| `Queued` | 1 | — | — | 400 | bulk |
-| `Scheduled` | 2 | — | — | — | — |
-| `SentToOperator` | 4, 5 | 3 | 3, 5 | 0, 8, 200 | — |
-| `Delivered` | 10 | 5 | 1 | 1 | single/OTP |
-| `Undelivered` | 11 | 4 | 2 | 2 | — |
-| `Failed` | 6 | 6 | 4, 6 | -1, 3, 5, 16, 500 | — |
-| `Cancelled` | 13 | 1 | — | — | — |
-| `Blocked` | 14 | 2 | 7 | 35, 300 | — |
-| `Unknown` | 100 + anything else | 0, 7, 8 + anything else | `null` + anything else | 100, -2/-3/-10, -108/-109/-110 | unknown id |
+| State | Kavenegar (`sms/status`, `sms/statuslocalmessageid`) | Ghasedak (`CheckSmsStatus`) | SMS.ir (`deliveryState`) | Melipayamak (`GetDeliveries`) | FarazSMS (`send_request`) | Mock |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Queued` | 1 | — | — | 400 | init, pending-approval, in-queue, not-started | bulk |
+| `Scheduled` | 2 | — | — | — | — | — |
+| `SentToOperator` | 4, 5 | 3 | 3, 5 | 0, 8, 200 | sent | — |
+| `Delivered` | 10 | 5 | 1 | 1 | delivered | single/OTP |
+| `Undelivered` | 11 | 4 | 2 | 2 | delivery-failure | — |
+| `Failed` | 6 | 6 | 4, 6 | -1, 3, 5, 16, 500 | send-failure, system-error, rejected, insufficient-balance | — |
+| `Cancelled` | 13 | 1 | — | — | cancelled | — |
+| `Blocked` | 14 | 2 | 7 | 35, 300 | blacklist | — |
+| `Unknown` | 100 + anything else | 0, 7, 8 + anything else | `null` + anything else | 100, -2/-3/-10, -108/-109/-110 | delivery-undetermined + anything else | unknown id |
 
 Two provider-specific distinctions are deliberately collapsed because the normalized enum has no state for them:
 
@@ -139,6 +139,7 @@ Support is opt-in per provider and matches each provider's official API:
 | Ghasedak | ✅ | ❌ | `clientReferenceId` is an opaque string; `CheckSmsStatus` only accepts message ids or check ids |
 | SMS.ir | ❌ | ❌ | `send/bulk` has no client-reference field |
 | Melipayamak | ❌ | ❌ | `SendSMS`/`SendOtp` have no client-reference field |
+| FarazSMS | ❌ | ❌ | `sms/simple` and `sms/pattern` have no client-reference field |
 | Mock | ✅ | ✅ | Records and resolves references for offline tests |
 
 ```csharp

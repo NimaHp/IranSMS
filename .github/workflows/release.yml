@@ -1,4 +1,4 @@
-﻿name: release
+name: release
 
 on:
   push:
@@ -57,7 +57,7 @@ jobs:
       - name: Pack
         run: |
           set -euo pipefail
-          for p in Core DependencyInjection Providers.Kavenegar Providers.Ghasedak Providers.SmsIr Providers.Melipayamak Providers.Mock; do
+          for p in Core DependencyInjection Providers.Kavenegar Providers.Ghasedak Providers.SmsIr Providers.Melipayamak Providers.FarazSms Providers.Mock; do
             dotnet pack "src/IranSms.$p/IranSms.$p.csproj" -c Release -o artifacts -p:Version="$VERSION" -p:RepositoryCommit="$GITHUB_SHA" -p:IranSmsValidatePackage=true
           done
 

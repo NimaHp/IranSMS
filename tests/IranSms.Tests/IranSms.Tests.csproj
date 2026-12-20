@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFrameworks>net10.0;net8.0</TargetFrameworks>
@@ -33,6 +33,7 @@
     <ProjectReference Include="..\..\src\IranSms.Providers.SmsIr\IranSms.Providers.SmsIr.csproj" />
     <ProjectReference Include="..\..\src\IranSms.Providers.Melipayamak\IranSms.Providers.Melipayamak.csproj" />
     <ProjectReference Include="..\..\src\IranSms.Providers.Ghasedak\IranSms.Providers.Ghasedak.csproj" />
+    <ProjectReference Include="..\..\src\IranSms.Providers.FarazSms\IranSms.Providers.FarazSms.csproj" />
     <ProjectReference Include="..\..\src\IranSms.Providers.Mock\IranSms.Providers.Mock.csproj" />
   </ItemGroup>
 

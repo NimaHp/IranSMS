@@ -11,6 +11,7 @@
     <Project Path="src/IranSms.Providers.SmsIr/IranSms.Providers.SmsIr.csproj" />
     <Project Path="src/IranSms.Providers.Melipayamak/IranSms.Providers.Melipayamak.csproj" />
     <Project Path="src/IranSms.Providers.Ghasedak/IranSms.Providers.Ghasedak.csproj" />
+    <Project Path="src/IranSms.Providers.FarazSms/IranSms.Providers.FarazSms.csproj" />
     <Project Path="src/IranSms.Providers.Mock/IranSms.Providers.Mock.csproj" />
   </Folder>
   <Folder Name="/tests/">

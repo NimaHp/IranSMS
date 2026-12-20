@@ -67,6 +67,13 @@
 <td>الزامی بودن <span dir="ltr">senderLine</span></td>
 </tr>
 <tr>
+<td><span dir="ltr">IranSms.Providers.FarazSms</span></td>
+<td><span dir="ltr">FarazSmsClient</span></td>
+<td>تکی · انبوه · الگویی (<span dir="ltr">OTP</span>) · وضعیت تحویل · موجودی · خطوط</td>
+<td><span dir="ltr">System.Text.Json</span></td>
+<td>الزامی بودن <span dir="ltr">senderLine</span>؛ ارسال الگویی با کد پترن</td>
+</tr>
+<tr>
 <td><span dir="ltr">IranSms.Providers.Mock</span></td>
 <td><span dir="ltr">MockSmsClient</span></td>
 <td>تکی · انبوه · الگویی (<span dir="ltr">OTP</span>) · وضعیت تحویل · موجودی · خطوط</td>
@@ -151,7 +158,7 @@ if (client is ISmsOtpSender otp) { ... }
 
 ```bash
 dotnet add package IranSms.Core
-dotnet add package IranSms.Providers.Kavenegar   # یا Ghasedak / SmsIr / Melipayamak
+dotnet add package IranSms.Providers.Kavenegar   # یا Ghasedak / SmsIr / Melipayamak / FarazSms
 dotnet add package IranSms.Providers.Mock        # جهت تست‌های محلی
 dotnet add package IranSms.DependencyInjection   # اختیاری — صرفاً در صورت نیاز به DI
 ```
@@ -246,7 +253,7 @@ catch (HttpRequestException)
 <tbody>
 <tr><td><span dir="ltr">samples/Basic</span></td><td>برنامه کنسول بدون <span dir="ltr">DI</span> جهت نمایش تمامی قابلیت‌ها با <span dir="ltr">Mock</span></td><td><span dir="ltr">dotnet run --project samples/Basic</span></td></tr>
 <tr><td><span dir="ltr">samples/AspNetCore</span></td><td>پروژه <span dir="ltr">Minimal API</span> به همراه <span dir="ltr">AddIranSms</span>، احراز هویت sample و rate limit</td><td><span dir="ltr">dotnet run --project samples/AspNetCore</span> با <span dir="ltr">X-Sample-Api-Key</span></td></tr>
-<tr><td><span dir="ltr">samples/MultiProvider</span></td><td>ثبت ۵ ارائه‌دهنده و مسیریابی پویا بر اساس قابلیت‌ها</td><td><span dir="ltr">dotnet run --project samples/MultiProvider</span></td></tr>
+<tr><td><span dir="ltr">samples/MultiProvider</span></td><td>ثبت ۶ ارائه‌دهنده و مسیریابی پویا بر اساس قابلیت‌ها</td><td><span dir="ltr">dotnet run --project samples/MultiProvider</span></td></tr>
 </tbody>
 </table>
 
@@ -257,6 +264,7 @@ export KAVENEGAR_API_KEY=...
 export GHASEDAK_API_KEY=...
 export SMSIR_API_KEY=...
 export MELIPAYAMAK_USERNAME=... MELIPAYAMAK_PASSWORD=...
+export FARAZSMS_API_KEY=...
 export IRANSMS_SAMPLE_API_KEY=...
 ```
 
@@ -272,6 +280,7 @@ export IRANSMS_SAMPLE_API_KEY=...
 <tr><td><span dir="ltr">IranSms.Providers.Ghasedak</span></td><td>✅</td><td>ارسال پیامک از طریق قاصدک</td></tr>
 <tr><td><span dir="ltr">IranSms.Providers.SmsIr</span></td><td>✅</td><td>ارسال پیامک از طریق <span dir="ltr">SMS.ir</span></td></tr>
 <tr><td><span dir="ltr">IranSms.Providers.Melipayamak</span></td><td>✅</td><td>ارسال پیامک از طریق ملی‌پیامک</td></tr>
+<tr><td><span dir="ltr">IranSms.Providers.FarazSms</span></td><td>✅</td><td>ارسال پیامک از طریق فراز اس‌ام‌اس</td></tr>
 <tr><td><span dir="ltr">IranSms.Providers.Mock</span></td><td>✅</td><td>پیاده‌سازی مبتنی بر حافظه جهت تست</td></tr>
 <tr><td><span dir="ltr">IranSms.DependencyInjection</span></td><td>✅</td><td>ثبت هوشمند در سیستم تزریق وابستگی (<span dir="ltr">DI</span>)</td></tr>
 </tbody>
@@ -295,7 +304,7 @@ dotnet run --project tests/IranSms.Tests -c Release --no-build --framework net10
 dotnet run --project tests/IranSms.Tests -c Release --no-build --framework net8.0
 ```
 
-شامل ۲۲۲ تست پاس‌شده (<span dir="ltr">xunit v3</span> + <span dir="ltr">FluentAssertions</span>).
+شامل ۴۵۲ تست پاس‌شده (<span dir="ltr">xunit v3</span> + <span dir="ltr">FluentAssertions</span>).
 
 ## فرآیند CI/CD
 

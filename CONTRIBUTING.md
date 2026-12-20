@@ -1,4 +1,4 @@
-﻿﻿# راهنمای مشارکت (Contributing)
+﻿# راهنمای مشارکت (Contributing)
 
 **فارسی** | [English](CONTRIBUTING.en.md)
 
@@ -28,7 +28,7 @@ dotnet build IranSMS.slnx -c Release
 dotnet build IranSMS.slnx -c Release
 ```
 
-* تمامی تست‌ها باید با موفقیت پاس شوند (۱۵۰ تست با `xunit v3` + `FluentAssertions`).
+* تمامی تست‌ها باید با موفقیت پاس شوند (۴۵۲ تست با `xunit v3` + `FluentAssertions`).
 * ارائه‌دهنده `Mock` با شناسه‌های قطعی `mock-{n}` برای آزمون محلی در دسترس است.
 
 ## قواعد و اصول کدنویسی

@@ -225,38 +225,44 @@
       "iransms.dependencyinjection": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )",
+          "IranSms.Core": "[0.2.0-beta.2, )",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.11, )"
+        }
+      },
+      "iransms.providers.farazsms": {
+        "type": "Project",
+        "dependencies": {
+          "IranSms.Core": "[0.2.0-beta.2, )"
         }
       },
       "iransms.providers.ghasedak": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )"
+          "IranSms.Core": "[0.2.0-beta.2, )"
         }
       },
       "iransms.providers.kavenegar": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )"
+          "IranSms.Core": "[0.2.0-beta.2, )"
         }
       },
       "iransms.providers.melipayamak": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )"
+          "IranSms.Core": "[0.2.0-beta.2, )"
         }
       },
       "iransms.providers.mock": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )"
+          "IranSms.Core": "[0.2.0-beta.2, )"
         }
       },
       "iransms.providers.smsir": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )"
+          "IranSms.Core": "[0.2.0-beta.2, )"
         }
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {
@@ -413,8 +419,8 @@
       },
       "System.IO.Pipelines": {
         "type": "Transitive",
-        "resolved": "10.0.11",
-        "contentHash": "rg8LPOZ62quw3aTnsQNh9rssncaMs69WEM1DiJdDkV+o4Llb2s5Pasy5Bulfm8zL+pE4gDcSQo7V2zW2jvxwYg=="
+        "resolved": "10.0.16",
+        "contentHash": "BLzjlRMGs7R3lNV763TRdjLn1kCJwfhXx8fguyb9h+qF5xBAH8AEDE+6q2I88szqpOK4KTyNOhwjE8yUCoS+Iw=="
       },
       "System.Security.AccessControl": {
         "type": "Transitive",
@@ -423,8 +429,8 @@
       },
       "System.Text.Encodings.Web": {
         "type": "Transitive",
-        "resolved": "10.0.11",
-        "contentHash": "R7H2/Oqr3onFff/JKDpfRjwxcQZlocF/eQ0ce8go/OTjqz+6LEp/fZK8j1YnDobtysChATEg7krVq4hQJ3IoeQ=="
+        "resolved": "10.0.16",
+        "contentHash": "PgJZu3Gxl8eZu89G3dNHMWe5oxMxyj4k+K+tv4pTLj4CWVaKQS0xbv4aBgm0Z5TdHf1u6Ma/IGCWkdXrWWfbEQ=="
       },
       "xunit.analyzers": {
         "type": "Transitive",
@@ -500,42 +506,49 @@
       "iransms.dependencyinjection": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )",
+          "IranSms.Core": "[0.2.0-beta.2, )",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.11, )"
+        }
+      },
+      "iransms.providers.farazsms": {
+        "type": "Project",
+        "dependencies": {
+          "IranSms.Core": "[0.2.0-beta.2, )",
+          "System.Text.Json": "[10.0.16, )"
         }
       },
       "iransms.providers.ghasedak": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )",
-          "System.Text.Json": "[10.0.11, )"
+          "IranSms.Core": "[0.2.0-beta.2, )",
+          "System.Text.Json": "[10.0.16, )"
         }
       },
       "iransms.providers.kavenegar": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )",
-          "System.Text.Json": "[10.0.11, )"
+          "IranSms.Core": "[0.2.0-beta.2, )",
+          "System.Text.Json": "[10.0.16, )"
         }
       },
       "iransms.providers.melipayamak": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )",
-          "System.Text.Json": "[10.0.11, )"
+          "IranSms.Core": "[0.2.0-beta.2, )",
+          "System.Text.Json": "[10.0.16, )"
         }
       },
       "iransms.providers.mock": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )"
+          "IranSms.Core": "[0.2.0-beta.2, )"
         }
       },
       "iransms.providers.smsir": {
         "type": "Project",
         "dependencies": {
-          "IranSms.Core": "[0.2.0-beta.1, )",
-          "System.Text.Json": "[10.0.11, )"
+          "IranSms.Core": "[0.2.0-beta.2, )",
+          "System.Text.Json": "[10.0.16, )"
         }
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {
@@ -546,12 +559,12 @@
       },
       "System.Text.Json": {
         "type": "CentralTransitive",
-        "requested": "[10.0.11, )",
-        "resolved": "10.0.11",
-        "contentHash": "X2rXQy7g8KEUvWVbAz6vOk6byI1eMgmzFeXbKxq4BfZCfFy5S91K+K+hd4ZBlSp0wL1Y8FyGRXs6+hvABTjwQw==",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "z6dXhGH77lAOQXKUUmYMlAWXsLAnORVqAMRzrQ8ZluLGw9wVar2UY54GIlvf+Bw8U0ZsjH0pAq1B+SPoguDHJg==",
         "dependencies": {
-          "System.IO.Pipelines": "10.0.11",
-          "System.Text.Encodings.Web": "10.0.11"
+          "System.IO.Pipelines": "10.0.16",
+          "System.Text.Encodings.Web": "10.0.16"
         }
       }
     }

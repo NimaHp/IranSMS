@@ -6,6 +6,9 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ## [Unreleased]
 
+* Added the FarazSMS provider (`IranSms.Providers.FarazSms` / `FarazSmsClient`): simple and bulk send via `POST /ws/v1/sms/simple`, pattern/OTP send via `POST /ws/v1/sms/pattern`, delivery status via `GET /ws/v1/send_request/{id}` and `/items`, balance via `GET /ws/v1/account/balance`, and sender lines via `GET /ws/v1/lines/accessible`. Authentication uses the case-sensitive `Api-Key` header. `senderLine` is required. OTP accepts `OtpTemplateRequest` only.
+* Bumped `System.Text.Json` to `10.0.16` so restore/build stay clean under NuGet audit.
+* Increased the test suite to 452 tests.
 * OTP shape flags: added `SmsCapabilities.OtpTemplateSend` and `OtpCodeSend` so a caller knows which request shape a provider accepts before building it — Kavenegar/Ghasedak/SMS.ir only `OtpTemplateSend`, Melipayamak only `OtpCodeSend`, and `Mock` both. Added `OtpShapeCapabilityTests` to lock that matrix in.
 * Fixed delivery-status mapping against the providers' official status tables: in SMS.ir code `4` ("not reached the operator") is now `Failed` instead of `Undelivered`, the undocumented `0` was removed and falls through to `Unknown`; in Melipayamak code `16` ("not reached the operator") became `Failed`, code `300` ("filtered") became `Blocked`, and code `200` ("sent") was added.
 * Documented the complete per-provider delivery-state matrix in `IranSms.Core/README.md`, including the two distinctions deliberately collapsed by the normalized enum (Kavenegar code 13, Melipayamak codes 0/8/200) and the authorization codes that only yield `Unknown`.
